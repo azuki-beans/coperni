@@ -77,6 +77,7 @@ def pagina(request, slug="progetto"):
             for p in settings.COPERNICUS_POLLUTANTS
         ],
         "giorni_conservati": settings.COPERNICUS_RETENTION_DAYS,
+        "densita_urbana": griglia.DENSITA_URBANA,
     }
     if slug == "aggiornamenti":
         context["ultima_corsa"] = _ultima_corsa()

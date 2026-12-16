@@ -282,8 +282,13 @@
     <div class="intro">
         <h1>{{ titolo_pagina }}</h1>
         <p>
+            {% if area_stimata %}
+            {% translate "Daily average over the area of each place, sized on its population (simplified method), without the surrounding countryside and mountains." %}
+            {% translate "EEA index: the worst hour of the day on the European Air Quality Index, computed from the hourly averages of the area." %}
+            {% else %}
             {% blocktranslate with km=km %}Daily average over an area about {{ km }} km wide around each place: the same area as the charts.{% endblocktranslate %}
             {% translate "EEA index: the worst hour of the day on the European Air Quality Index, computed from the hourly averages of the area." %}
+            {% endif %}
             {% translate "Values in µg/m³; the dot compares them with the EU threshold, with the colours of the map." %}
             <a href="{% url 'pagine:pagina' 'aggiornamenti' %}">{% translate "About the data" %}</a>
         </p>

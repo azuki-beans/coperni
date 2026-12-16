@@ -111,5 +111,7 @@ def classifica_view(request):
         # giorni fra la corsa e oggi (UTC): 1 = la classifica è di ieri, quella di oggi arriva in mattinata
         "giorni_fa": corsa and (datetime.now(UTC).date() - corsa).days,
         "km": round(dati.get("lato", LATO_DEFAULT) * PASSO * 111.32 * math.cos(math.radians(45))),
+        # area di ogni luogo stimata dagli abitanti; i classifica.json di prima avevano solo "lato"
+        "area_stimata": "lati" in dati,
     }
     return render(request, "classifica.html", context)

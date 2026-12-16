@@ -82,12 +82,19 @@ cannot be listed. The job rewrites it (last `COPERNICUS_RETENTION_DAYS` days); f
 done by the bucket **lifecycle rule** (21 days).
 
 `classifica.json` (`export.classifica`, written only when the exported day is the newest run):
-`{"corsa", "ore": 24, "lato": 20, "inquinanti": [...], "comuni": {codice: [v…]}, "citta": {geonameid: [v…]},
-"eaqi": {"comuni": {codice: [max, media]}, "citta": {…}}}`, µg/m³ with 1 decimal, null if missing.
+`{"corsa", "ore": 24, "inquinanti": [...], "comuni": {codice: [v…]}, "citta": {geonameid: [v…]},
+"lati": {"comuni": {codice: n}, "citta": {…}}, "eaqi": {"comuni": {codice: [max, media]}, "citta": {…}}}`,
+µg/m³ with 1 decimal, null if missing (files before Dec 2026 have `"lato": 20` instead of `lati`; the
+web side still renders them).
 Places = the sitemap set (`config/sito.py` `POPOLAZIONE_MIN_*`, ~280), read from `luoghi/dati/*.csv`
 (the job image has no places DB). Value = mean of all non-null cell/hour values for hours 0–23 over
-`finestra(lat, lon, 20, aspect=1)`, i.e. the same number the charts average for that day in a square
-viewport. `eaqi` = EEA level (1..6) of each hour from the hourly window means, as in the charts:
+`finestra(lat, lon, n, aspect=1)` with `n = griglia.lato_classifica(lat, popolazione)`: **area sized on
+the city** (square of side √(population / `DENSITA_URBANA` = 4000/km²) km, rounded to an odd number of
+cells: Trento 1, Milano/Roma 3, London 7). **Deliberate choice (Dec 2026):** the charts' 20-cell window
+(~150 km) diluted cities with the mountains/countryside around them; real urban boundaries or a
+population-weighted mean (GHS-POP) were considered and postponed. The simplified method is explained
+on `/info/aggiornamenti/#area-classifica` (density rendered from the constant). So ranking values
+differ from the charts on purpose. `eaqi` = EEA level (1..6) of each hour from the hourly means of that area (same method as the charts):
 worst hour of the day and mean of the hourly levels (tie-break in the ranking). Data held as
 (hour, lat, lon) float32 cubes (~28 MB per pollutant), summed-area tables per hour → ~1 s.
 
@@ -113,7 +120,7 @@ that hour), shown as a large coloured tile in the panel and a small badge on the
     (`gs://…` with google-cloud-storage, or a local folder), `esporta` = all of it + index.
     Management command `cams_export`.
   - `griglia.py` — web side. `finestra(lat, lon, lato, aspect)`: `lato` (10, 20, 50 or 100, `LATO_CELLE`;
-    default `LATO_DEFAULT` = 20, also the ranking window)
+    default `LATO_DEFAULT` = 20; not the ranking window, see `classifica.json` above)
     cells on the **long side** of the viewport, the other side `ceil(lato·cosφ/aspect)`
     (landscape) or `ceil(lato·aspect/cosφ)` (portrait), because in Web Mercator a 0.1° cell looks
     1/cosφ times taller than wide. `lato=max` (`LATO_MAX`) = the whole domain (`DOMINIO`) via

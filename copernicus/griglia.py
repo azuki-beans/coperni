@@ -38,7 +38,12 @@ OFFSET_CENTRO = PASSO_INT // 2
 UNITA = 'µg/m³'
 
 LATO_CELLE = (10, 20, 50, 100)  # celle sul lato lungo della viewport (scelte in UI)
-LATO_DEFAULT = 20  # area iniziale della mappa e finestra della classifica
+LATO_DEFAULT = 20  # area iniziale della mappa
+# Classifica: area proporzionata alla città invece della finestra dei grafici (~150 km), in cui
+# montagne e campagne attorno addolcivano la media (es. Trento). Stima semplificata: l'area urbana
+# è un quadrato di lato √(abitanti / DENSITA_URBANA) km, arrotondato a un numero dispari di celle.
+DENSITA_URBANA = 4000  # abitanti per km², ordine di grandezza di un'area urbana europea
+KM_GRADO = 111.32
 # "max": tutto il dominio CAMS, in blocchi di BLOCCO×BLOCCO celle (0.5°): ~11.700 valori invece di
 # 294.000, che il browser non riuscirebbe a disegnare. Uguale per tutti (non dipende dal centro).
 LATO_MAX = 'max'
@@ -119,6 +124,15 @@ def _file(giorno: str) -> str:
 def _cella(valore: float) -> int:
     """Coordinata in gradi -> centro della cella CAMS che la contiene, in unità x100."""
     return round((valore * SCALA_COORD - OFFSET_CENTRO) / PASSO_INT) * PASSO_INT + OFFSET_CENTRO
+
+
+def lato_classifica(lat: float, popolazione: int) -> int:
+    """Celle sul lato est-ovest dell'area di un luogo in classifica (1, 3, 5…, centrata sulla
+    cella del luogo; `finestra(..., aspect=1)` ne ricava il lato nord-sud). Es. Trento 1,
+    Milano e Roma 3, Londra 7."""
+    lato_km = math.sqrt(max(popolazione, 0) / DENSITA_URBANA)
+    celle = lato_km / (PASSO * KM_GRADO * math.cos(math.radians(lat)))
+    return 2 * math.floor(celle / 2) + 1
 
 
 def finestra(lat: float, lon: float, lato: int, aspect: float) -> dict:

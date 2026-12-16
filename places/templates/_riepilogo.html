@@ -75,10 +75,17 @@ non c'è proprio.
         {% endif %}
 
         <p>
+            {% if riepilogo.area_stimata %}
+            {% blocktranslate trimmed with km_eo=riepilogo.km_est_ovest km_ns=riepilogo.km_nord_sud luogo=riepilogo.nome %}
+            Daily mean forecast over an area of about {{ km_eo }} × {{ km_ns }} km around {{ luogo }},
+            sized on its population, compared with the EU reference values (Directive 2024/2881):
+            {% endblocktranslate %}
+            {% else %}
             {% blocktranslate trimmed with km=riepilogo.km_finestra luogo=riepilogo.nome %}
             Daily mean forecast over an area about {{ km }} km wide centred on {{ luogo }}, compared with the
             EU reference values (Directive 2024/2881):
             {% endblocktranslate %}
+            {% endif %}
         </p>
         <table>
             <thead>

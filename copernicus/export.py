@@ -30,7 +30,8 @@ from django.conf import settings
 from config.sito import POPOLAZIONE_MIN_CITTA, POPOLAZIONE_MIN_COMUNI
 from copernicus import eaqi
 from copernicus.griglia import (
-    LATO_DEFAULT, ORE_STORICO, PASSO_INT, POLLUTANT_VARIABLES, SCALA_COORD, SCALA_VALORE, finestra,
+    ORE_STORICO, PASSO_INT, POLLUTANT_VARIABLES, SCALA_COORD, SCALA_VALORE, finestra,
+    lato_classifica,
 )
 from luoghi.management.commands.luoghi_build import DATI
 
@@ -92,11 +93,12 @@ def netcdf_a_parquet(sorgente: Path, destinazione: Path) -> int:
     return tabella.num_rows
 
 
-def _luoghi_classifica() -> dict[str, list[tuple[str, float, float]]]:
-    """Stessi luoghi della sitemap, dai CSV versionati: il job non ha il DB dei luoghi."""
+def _luoghi_classifica() -> dict[str, list[tuple[str, float, float, int]]]:
+    """Stessi luoghi della sitemap, dai CSV versionati: il job non ha il DB dei luoghi.
+    (chiave, lat, lon, celle sul lato dell'area del luogo)."""
     def leggi(nome, chiave, minimo):
         with open(DATI / nome, newline='') as f:
-            return [(r[chiave], float(r['lat']), float(r['lon']))
+            return [(r[chiave], lat := float(r['lat']), float(r['lon']), lato_classifica(lat, int(r['popolazione'])))
                     for r in csv.DictReader(f) if int(r['popolazione']) >= minimo]
 
     return {
@@ -106,11 +108,11 @@ def _luoghi_classifica() -> dict[str, list[tuple[str, float, float]]]:
 
 
 def classifica(parquet: Path, giorno: date) -> dict:
-    """Per ogni luogo, sulla finestra di LATO_DEFAULT celle attorno (la stessa area dei grafici,
-    con proporzioni 1:1) e sulle prime ORE_STORICO ore della corsa:
+    """Per ogni luogo, sulla sua area (`griglia.lato_classifica`: quadrato di celle centrato sul
+    luogo, grande quanto la città stimata dagli abitanti) e sulle prime ORE_STORICO ore della corsa:
     - media del giorno di ogni inquinante (tutti i valori cella/ora non nulli della finestra);
-    - indice EEA (`eaqi`): livello di ogni ora calcolato sulle medie orarie della finestra, come
-      nei grafici; [livello peggiore del giorno, media dei livelli orari].
+    - indice EEA (`eaqi`): livello di ogni ora calcolato sulle medie orarie della finestra;
+      [livello peggiore del giorno, media dei livelli orari].
 
     Somme e conteggi per cella vanno in immagini integrali (somme cumulate 2D): la somma di
     qualunque finestra costa 4 letture, quindi il calcolo è O(celle + luoghi) per ogni ora.
@@ -139,8 +141,8 @@ def classifica(parquet: Path, giorno: date) -> dict:
     # indici della finestra di ogni luogo nella griglia, ritagliati al dominio (estremi esclusivi)
     finestre = {}
     for tipo, elenco in luoghi.items():
-        for chiave, lat, lon in elenco:
-            f = finestra(lat, lon, LATO_DEFAULT, 1.0)
+        for chiave, lat, lon, lato in elenco:
+            f = finestra(lat, lon, lato, 1.0)
             i0 = max((f['lat_min'] - lat0) // PASSO_INT, 0)
             i1 = min((f['lat_max'] - lat0) // PASSO_INT + 1, forma[0])
             j0 = max((f['lon_min'] - lon0) // PASSO_INT, 0)
@@ -172,12 +174,14 @@ def classifica(parquet: Path, giorno: date) -> dict:
         return None if valore is None else round(valore, 1)
 
     return {
-        'corsa': giorno.isoformat(), 'ore': ORE_STORICO, 'lato': LATO_DEFAULT, 'inquinanti': inquinanti,
-        **{tipo: {chiave: [arrotonda(giornaliere[c][tipo, chiave]) for c in inquinanti] for chiave, _, _ in elenco}
+        'corsa': giorno.isoformat(), 'ore': ORE_STORICO, 'inquinanti': inquinanti,
+        **{tipo: {chiave: [arrotonda(giornaliere[c][tipo, chiave]) for c in inquinanti] for chiave, *_ in elenco}
            for tipo, elenco in luoghi.items()},
+        # celle sul lato dell'area di ogni luogo (prima c'era 'lato': 20, uguale per tutti)
+        'lati': {tipo: {chiave: lato for chiave, _, _, lato in elenco} for tipo, elenco in luoghi.items()},
         'eaqi': {
             tipo: {chiave: [max(lv), round(sum(lv) / len(lv), 2)] if (lv := livelli_orari[tipo, chiave]) else None
-                   for chiave, _, _ in elenco}
+                   for chiave, *_ in elenco}
             for tipo, elenco in luoghi.items()
         },
     }
