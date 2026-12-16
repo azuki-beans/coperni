@@ -138,7 +138,22 @@ def per_centro(centro) -> dict | None:
             }
             for r in vicini
         ],
-        'km_finestra': round(dati.get('lato', 20) * 0.1 * 111.32 * math.cos(math.radians(centro.lat))),
+        **_area(dati, chiave, centro.lat),
+    }
+
+
+def _area(dati: dict, chiave: tuple[str, str], lat: float) -> dict:
+    """Dimensioni dell'area su cui è calcolata la media del luogo. Con `lati` (area stimata dagli
+    abitanti, `griglia.lato_classifica`) larghezza × altezza in km; i classifica.json di prima
+    hanno solo `lato`, la finestra dei grafici uguale per tutti."""
+    cos_lat = math.cos(math.radians(lat))
+    lato = (dati.get('lati') or {}).get({'comune': 'comuni'}.get(chiave[0], chiave[0]), {}).get(chiave[1])
+    if lato is None:
+        return {'km_finestra': round(dati.get('lato', griglia.LATO_DEFAULT) * griglia.PASSO * griglia.KM_GRADO * cos_lat)}
+    return {
+        'area_stimata': True,
+        'km_est_ovest': round(lato * griglia.PASSO * griglia.KM_GRADO * cos_lat),
+        'km_nord_sud': round(math.ceil(lato * cos_lat) * griglia.PASSO * griglia.KM_GRADO),
     }
 
 

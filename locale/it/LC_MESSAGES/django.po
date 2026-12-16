@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: coperni\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 16:06+0100\n"
+"POT-Creation-Date: 2026-12-16 18:02+0100\n"
 "PO-Revision-Date: 2026-09-27 01:00+0200\n"
 "Last-Translator: Azuki Beans\n"
 "Language-Team: Italian\n"
@@ -67,7 +67,7 @@ msgstr "Altri progetti"
 msgid "The project"
 msgstr "Il progetto"
 
-#: pagine/views.py:21 places/templates/_riepilogo.html:124
+#: pagine/views.py:21 places/templates/_riepilogo.html:131
 msgid "Where the data comes from"
 msgstr "Da dove vengono i dati"
 
@@ -146,7 +146,7 @@ msgstr "Ozono (O₃)"
 msgid "Sulphur dioxide (SO₂)"
 msgstr "Biossido di zolfo (SO₂)"
 
-#: places/riepilogo.py:163
+#: places/riepilogo.py:178
 #, python-format
 msgid ""
 "Air quality forecast for %(luogo)s on %(data)s: European index "
@@ -157,7 +157,7 @@ msgstr ""
 "europeo “%(livello)s”, medie del giorno %(valori)s. Mappa e previsioni a 48 "
 "ore da Copernicus."
 
-#: places/riepilogo.py:167
+#: places/riepilogo.py:182
 #, python-format
 msgid ""
 "Air quality forecast for %(luogo)s on %(data)s: daily means %(valori)s. Map "
@@ -166,7 +166,7 @@ msgstr ""
 "Previsione della qualità dell'aria a %(luogo)s per il %(data)s: medie del "
 "giorno %(valori)s. Mappa e previsioni a 48 ore da Copernicus."
 
-#: places/riepilogo.py:177
+#: places/riepilogo.py:192
 #, python-format
 msgid ""
 "Air quality ranking for %(data)s: %(totale)d towns in Italy and cities in "
@@ -241,11 +241,11 @@ msgstr "%(luogo)s: la giornata in numeri"
 msgid "Air quality forecast for %(luogo)s"
 msgstr "Previsione della qualità dell'aria a %(luogo)s"
 
-#: places/templates/_riepilogo.html:49 places/templates/classifica.html:312
+#: places/templates/_riepilogo.html:49 places/templates/classifica.html:317
 msgid "Today"
 msgstr "Oggi"
 
-#: places/templates/_riepilogo.html:49 places/templates/classifica.html:312
+#: places/templates/_riepilogo.html:49 places/templates/classifica.html:317
 msgid "Yesterday"
 msgstr "Ieri"
 
@@ -281,7 +281,18 @@ msgstr ""
 msgid "What the levels mean"
 msgstr "Cosa significano i livelli"
 
-#: places/templates/_riepilogo.html:78
+#: places/templates/_riepilogo.html:79
+#, python-format
+msgid ""
+"Daily mean forecast over an area of about %(km_eo)s × %(km_ns)s km around "
+"%(luogo)s, sized on its population, compared with the EU reference values "
+"(Directive 2024/2881):"
+msgstr ""
+"Media del giorno prevista su un'area di circa %(km_eo)s × %(km_ns)s km "
+"attorno a %(luogo)s, proporzionata ai suoi abitanti, confrontata con i "
+"valori di riferimento UE (Direttiva 2024/2881):"
+
+#: places/templates/_riepilogo.html:84
 #, python-format
 msgid ""
 "Daily mean forecast over an area about %(km)s km wide centred on %(luogo)s, "
@@ -290,20 +301,20 @@ msgstr ""
 "Media del giorno prevista su un'area larga circa %(km)s km centrata su "
 "%(luogo)s, confrontata con i valori di riferimento UE (Direttiva 2024/2881):"
 
-#: places/templates/_riepilogo.html:86 places/templates/incorpora.html:213
+#: places/templates/_riepilogo.html:93 places/templates/incorpora.html:213
 #: places/testi.py:55
 msgid "Pollutant"
 msgstr "Inquinante"
 
-#: places/templates/_riepilogo.html:87
+#: places/templates/_riepilogo.html:94
 msgid "Daily mean"
 msgstr "Media del giorno"
 
-#: places/templates/_riepilogo.html:88
+#: places/templates/_riepilogo.html:95
 msgid "EU reference"
 msgstr "Riferimento UE"
 
-#: places/templates/_riepilogo.html:103
+#: places/templates/_riepilogo.html:110
 #, python-format
 msgid ""
 "In the daily ranking %(luogo)s is in position %(posizione)s of %(totale)s, "
@@ -312,15 +323,15 @@ msgstr ""
 "Nella classifica del giorno %(luogo)s è in posizione %(posizione)s su "
 "%(totale)s, dall'aria peggiore alla più pulita."
 
-#: places/templates/_riepilogo.html:106
+#: places/templates/_riepilogo.html:113
 msgid "See the full ranking"
 msgstr "Vedi la classifica completa"
 
-#: places/templates/_riepilogo.html:110
+#: places/templates/_riepilogo.html:117
 msgid "Nearby"
 msgstr "Nei dintorni"
 
-#: places/templates/_riepilogo.html:123
+#: places/templates/_riepilogo.html:130
 msgid ""
 "These are forecasts from a model of the atmosphere, not measurements from "
 "monitoring stations: they describe the area, not a single street. For "
@@ -334,7 +345,23 @@ msgstr ""
 msgid "Air quality ranking"
 msgstr "Classifica della qualità dell'aria"
 
-#: places/templates/classifica.html:285
+#: places/templates/classifica.html:286
+msgid ""
+"Daily average over the area of each place, sized on its population "
+"(simplified method), without the surrounding countryside and mountains."
+msgstr ""
+"Media del giorno sull'area di ogni luogo, proporzionata ai suoi abitanti "
+"(metodo semplificato), senza le campagne e le montagne attorno."
+
+#: places/templates/classifica.html:287 places/templates/classifica.html:290
+msgid ""
+"EEA index: the worst hour of the day on the European Air Quality Index, "
+"computed from the hourly averages of the area."
+msgstr ""
+"Indice EEA: l'ora peggiore del giorno secondo l'indice europeo della qualità "
+"dell'aria, calcolato sulle medie orarie dell'area."
+
+#: places/templates/classifica.html:289
 #, python-format
 msgid ""
 "Daily average over an area about %(km)s km wide around each place: the same "
@@ -343,15 +370,7 @@ msgstr ""
 "Media del giorno su un'area larga circa %(km)s km attorno a ogni luogo: la "
 "stessa area dei grafici."
 
-#: places/templates/classifica.html:286
-msgid ""
-"EEA index: the worst hour of the day on the European Air Quality Index, "
-"computed from the hourly averages of the area."
-msgstr ""
-"Indice EEA: l'ora peggiore del giorno secondo l'indice europeo della qualità "
-"dell'aria, calcolato sulle medie orarie dell'area."
-
-#: places/templates/classifica.html:287
+#: places/templates/classifica.html:292
 msgid ""
 "Values in µg/m³; the dot compares them with the EU threshold, with the "
 "colours of the map."
@@ -359,11 +378,11 @@ msgstr ""
 "Valori in µg/m³; il pallino li confronta con la soglia UE, con i colori "
 "della mappa."
 
-#: places/templates/classifica.html:288
+#: places/templates/classifica.html:293
 msgid "About the data"
 msgstr "Informazioni sui dati"
 
-#: places/templates/classifica.html:298
+#: places/templates/classifica.html:303
 #, python-format
 msgid ""
 "Ranking of <time datetime=\"%(iso)s\" data-formato=\"giorno\">%(data)s</time>"
@@ -371,7 +390,7 @@ msgstr ""
 "Classifica di <time datetime=\"%(iso)s\" data-formato=\"giorno\">%(data)s</"
 "time>"
 
-#: places/templates/classifica.html:302
+#: places/templates/classifica.html:307
 #, python-format
 msgid ""
 "Average <time datetime=\"%(inizio_iso)s\" data-formato=\"ora\">%(inizio)s</"
@@ -380,15 +399,15 @@ msgstr ""
 "Media <time datetime=\"%(inizio_iso)s\" data-formato=\"ora\">%(inizio)s</"
 "time> → <time datetime=\"%(fine_iso)s\" data-formato=\"ora\">%(fine)s</time>"
 
-#: places/templates/classifica.html:306
+#: places/templates/classifica.html:311
 msgid "your local time"
 msgstr "ora locale"
 
-#: places/templates/classifica.html:306
+#: places/templates/classifica.html:311
 msgid "Italian time"
 msgstr "ora italiana"
 
-#: places/templates/classifica.html:307
+#: places/templates/classifica.html:312
 #, python-format
 msgid ""
 "CAMS model run of <time datetime=\"%(iso)s\" data-formato=\"data\">%(data)s</"
@@ -397,14 +416,14 @@ msgstr ""
 "modello CAMS emesso il <time datetime=\"%(iso)s\" data-"
 "formato=\"data\">%(data)s</time> alle 00 UTC"
 
-#: places/templates/classifica.html:312
+#: places/templates/classifica.html:317
 #, python-format
 msgid "%(n)s day ago"
 msgid_plural "%(n)s days ago"
 msgstr[0] "%(n)s giorno fa"
 msgstr[1] "%(n)s giorni fa"
 
-#: places/templates/classifica.html:314
+#: places/templates/classifica.html:319
 msgid ""
 "Today's ranking is published in the morning, with the new forecast. The map "
 "shows the current hour, so it can differ from this ranking."
@@ -413,57 +432,57 @@ msgstr ""
 "previsione. La mappa mostra l'ora attuale, quindi può differire da questa "
 "classifica."
 
-#: places/templates/classifica.html:321
+#: places/templates/classifica.html:326
 msgid "Filter by name or country…"
 msgstr "Filtra per nome o paese…"
 
-#: places/templates/classifica.html:322
+#: places/templates/classifica.html:327
 msgid "Filter by name or country"
 msgstr "Filtra per nome o paese"
 
-#: places/templates/classifica.html:323
+#: places/templates/classifica.html:328
 msgid "Places"
 msgstr "Luoghi"
 
-#: places/templates/classifica.html:324
+#: places/templates/classifica.html:329
 msgid "All places"
 msgstr "Tutti i luoghi"
 
-#: places/templates/classifica.html:325
+#: places/templates/classifica.html:330
 msgid "Italian municipalities"
 msgstr "Comuni italiani"
 
-#: places/templates/classifica.html:326
+#: places/templates/classifica.html:331
 msgid "Other cities"
 msgstr "Altre città"
 
-#: places/templates/classifica.html:335 places/templates/incorpora.html:208
+#: places/templates/classifica.html:340 places/templates/incorpora.html:208
 msgid "Place"
 msgstr "Luogo"
 
-#: places/templates/classifica.html:336
+#: places/templates/classifica.html:341
 msgid "Country"
 msgstr "Paese"
 
-#: places/templates/classifica.html:338 places/templates/map_view.html:542
+#: places/templates/classifica.html:343 places/templates/map_view.html:542
 #: places/testi.py:53
 msgid "EEA index"
 msgstr "Indice EEA"
 
-#: places/templates/classifica.html:339
+#: places/templates/classifica.html:344
 msgid "worst hour"
 msgstr "ora peggiore"
 
-#: places/templates/classifica.html:344
+#: places/templates/classifica.html:349
 #, python-format
 msgid "threshold %(soglia)s"
 msgstr "soglia %(soglia)s"
 
-#: places/templates/classifica.html:363
+#: places/templates/classifica.html:368
 msgid "No place matches the filter."
 msgstr "Nessun luogo corrisponde al filtro."
 
-#: places/templates/classifica.html:366
+#: places/templates/classifica.html:371
 msgid ""
 "The ranking is not available yet: it is computed with the next forecast "
 "update."

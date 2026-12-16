@@ -54,9 +54,30 @@
 <p>
     La classifica confronta i luoghi più popolosi (comuni italiani sopra i 50.000 abitanti, altre
     città sopra i 500.000) con la <strong>media del giorno</strong> (00–24 UTC) dell'ultima
-    previsione, sulla stessa area dei grafici (circa 150 km attorno al luogo). Viene ricalcolata
-    una volta al giorno, con l'aggiornamento.
-    Luoghi vicini condividono gran parte dell'area, quindi i loro valori sono spesso molto simili.
+    previsione, sull'<strong>area della città</strong> (vedi sotto). Viene ricalcolata una volta
+    al giorno, con l'aggiornamento.
+</p>
+<h3 id="area-classifica">Su quale area è calcolata la classifica (metodo semplificato)</h3>
+<p>
+    Il modello CAMS divide l'Europa in celle di 0,1° (circa 11 km da nord a sud e 8 km da est a
+    ovest alle nostre latitudini). Per ogni luogo la classifica fa la media delle celle che
+    coprono la città, non di tutta l'area dei grafici (circa 150 km): montagne, campagne e mare
+    attorno abbasserebbero la media e farebbero sembrare l'aria della città più pulita di quanto
+    sia.
+</p>
+<p>
+    Non usiamo i confini reali delle aree urbane: la grandezza della città è <strong>stimata
+    dagli abitanti</strong>. Supponiamo che la città sia un quadrato con una densità tipica di
+    un'area urbana europea, {{ densita_urbana|floatformat:"0g" }} abitanti per km², e prendiamo il
+    quadrato di celle (1, 3×3, 5×5…) centrato sul luogo che si avvicina di più a quella
+    superficie. Per esempio Trento (circa 120.000 abitanti) usa una sola cella, Milano e Roma 3×3,
+    Londra 7×7.
+</p>
+<p class="dim">
+    È un'approssimazione: una città lunga e stretta, su una costa o in una valle, può includere
+    anche un po' di mare o di montagna, e una città molto diffusa può uscire dal quadrato. Per lo
+    stesso motivo i valori della classifica possono essere diversi da quelli dei grafici, che
+    fanno la media di tutta l'area mostrata.
 </p>
 <p class="dim">
     Le previsioni restano disponibili per {{ giorni_conservati }} giorni, poi vengono cancellate.

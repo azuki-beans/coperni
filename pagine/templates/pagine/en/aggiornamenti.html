@@ -53,9 +53,27 @@
 <p>
     The ranking compares the most populous places (Italian municipalities above 50,000 inhabitants,
     other cities above 500,000) using the <strong>daily average</strong> (00–24 UTC) of the latest
-    forecast, over the same area as the charts (about 150 km around the place). It is recomputed
-    once a day, with the update.
-    Nearby places share most of their area, so their values are often very close.
+    forecast, over the <strong>area of the city</strong> (see below). It is recomputed once a day,
+    with the update.
+</p>
+<h3 id="area-classifica">Which area the ranking uses (simplified method)</h3>
+<p>
+    The CAMS model divides Europe into 0.1° cells (about 11 km north to south and 8 km east to
+    west at Italian latitudes). For each place the ranking averages the cells that cover the city,
+    not the whole area of the charts (about 150 km): the mountains, countryside and sea around it
+    would lower the average and make the city's air look cleaner than it is.
+</p>
+<p>
+    We do not use the real boundaries of urban areas: the size of the city is <strong>estimated
+    from its population</strong>. We assume the city is a square with the typical density of a
+    European urban area, {{ densita_urbana|floatformat:"0g" }} inhabitants per km², and take the
+    square of cells (1, 3×3, 5×5…) centred on the place that comes closest to that surface. For
+    example Trento (about 120,000 inhabitants) uses a single cell, Milan and Rome 3×3, London 7×7.
+</p>
+<p class="dim">
+    It is an approximation: a long, narrow city on a coast or in a valley can include some sea or
+    mountain, and a very spread-out city can extend beyond the square. For the same reason the
+    ranking values can differ from the charts, which average the whole area shown.
 </p>
 <p class="dim">
     Forecasts remain available for {{ giorni_conservati }} days, then they are deleted.
