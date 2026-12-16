@@ -55,10 +55,11 @@ def _da_parametri(parametri) -> Centro | None:
     return _coordinate(parametri.get('lat'), parametri.get('lon'))
 
 
-def centro_da_richiesta(request) -> Centro:
+def centro_da_richiesta(request, cookie: bool = True) -> Centro:
+    """`cookie=False` per la mappa incorporata: dipende solo dall'URL, come lo snippet copiato."""
     if centro := _da_parametri(request.GET):
         return centro
-    if salvato := request.COOKIES.get(COOKIE):
+    if cookie and (salvato := request.COOKIES.get(COOKIE)):
         if centro := _da_parametri(dict(parse_qsl(salvato))):
             return centro
     lat, lon = settings.COPERNICUS_LATITUDE, settings.COPERNICUS_LONGITUDE

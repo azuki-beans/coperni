@@ -3,6 +3,11 @@ from datetime import UTC, date, datetime, time, timedelta
 
 from django.conf import settings
 from django.shortcuts import render
+from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.utils.translation import override
+from django.views.decorators.cache import cache_control
+from django.views.decorators.clickjacking import xframe_options_exempt
 
 from copernicus import eaqi, griglia
 from copernicus.griglia import INQUADRATURA_MAX, LATO_CELLE, LATO_DEFAULT, PASSO
@@ -11,8 +16,8 @@ from places.centro import centro_da_richiesta, ricorda
 from places.testi import testi_js
 
 
-def _contesto(request, nav_attiva):
-    centro = centro_da_richiesta(request)
+def _contesto(request, nav_attiva, cookie=True):
+    centro = centro_da_richiesta(request, cookie=cookie)
     return centro, {
         "nav_attiva": nav_attiva,
         "centro": centro,
@@ -38,6 +43,43 @@ def map_view(request):
         context["riepilogo"] = dati
         context["descrizione_pagina"] = riepilogo.descrizione(dati, centro.etichetta)
     return ricorda(render(request, "map_view.html", context), centro)
+
+
+@xframe_options_exempt
+@cache_control(public=True, max_age=900)
+def embed_view(request):
+    """La mappa da incorporare in altri siti con un <iframe>: niente header, riepilogo e menu
+    Condividi; nessun cookie e nulla salvato nel browser (privacy del sito che la ospita).
+    Unica pagina che si può mettere in un frame: le altre restano X-Frame-Options: DENY."""
+    _, context = _contesto(request, "map", cookie=False)
+    context |= {"embed": True, "eaqi_livelli": eaqi.legenda()}
+    return render(request, "map_view.html", context)
+
+
+def incorpora_view(request):
+    """Generatore del codice <iframe> per la mappa incorporata, con anteprima."""
+    centro, context = _contesto(request, "incorpora")
+
+    # per ogni lingua del widget: indirizzo dell'iframe, della mappa completa (link sotto) e titolo
+    lingue = {}
+    for codice, nome in settings.LANGUAGES:
+        with override(codice):
+            lingue[codice] = {
+                "nome": nome,
+                "embed": request.build_absolute_uri(reverse("places:embed")),
+                "mappa": request.build_absolute_uri(reverse("places:map")),
+                "titolo": _("Air quality forecast: %(luogo)s") % {"luogo": centro.etichetta},
+            }
+
+    context |= {
+        "lingue_embed": lingue,
+        "lato_iniziale": request.GET.get("lato", LATO_DEFAULT),
+        "inquinante_iniziale": request.GET.get("inquinante", settings.COPERNICUS_POLLUTANTS[0]),
+        "descrizione_pagina": _("Embed Coperni's air quality forecast map for your town in your "
+                                "website: free, no cookies, no registration. Copy the code and "
+                                "paste it in your page."),
+    }
+    return render(request, "incorpora.html", context)
 
 
 def grafici_view(request):

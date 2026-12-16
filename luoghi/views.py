@@ -25,9 +25,9 @@ def _livello(chiave: str, q: str) -> int:
 def cerca(request):
     """Autocomplete htmx su comuni italiani e città europee: restituisce un frammento HTML."""
     q = chiave_ricerca(request.GET.get('q', '').strip())
-    # i risultati puntano alla pagina da cui parte la ricerca (mappa o grafici)
+    # i risultati puntano alla pagina da cui parte la ricerca (mappa, grafici o generatore embed)
     destinazione = request.GET.get('da')
-    if destinazione not in (reverse('places:map'), reverse('places:grafici')):
+    if destinazione not in (reverse('places:map'), reverse('places:grafici'), reverse('places:incorpora')):
         destinazione = reverse('places:map')
     if len(q) < 2:
         return render(request, 'luoghi/_risultati.html', {'risultati': []})

@@ -6,6 +6,7 @@
     {% if centro.e_luogo %}{% blocktranslate with luogo=centro.etichetta asvar titolo_pagina %}Air quality forecast: {{ luogo }}{% endblocktranslate %}{% else %}{% translate "Air quality forecasts on a map" as titolo_pagina %}{% endif %}
     <title>{{ titolo_pagina }} — Coperni</title>
     {% include "_meta_head.html" %}
+    {% if embed %}{# dentro l'iframe ogni link apre una scheda nuova, non sostituisce la mappa #}<base target="_blank">{% endif %}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -219,8 +220,8 @@
 
 <div class="schermo">
 {% block titolo_nascosto %}<h1 class="solo-lettori">{{ titolo_pagina }}</h1>{% endblock %}
-<!-- ── Header ── -->
-{% include "_header.html" %}
+{% if not embed %}<!-- ── Header ── -->
+{% include "_header.html" %}{% endif %}
 
 <!-- ── Map ── -->
 <div class="map-container">
@@ -259,8 +260,13 @@
 
     // Lo zoom non è libero: lo decidono i pulsanti dell'area (10/20/50/100 celle, in alto a sinistra),
     // perché i dati coprono solo la finestra richiesta. Resta lo spostamento col trascinamento.
+    // mappa incorporata (places:embed): niente cookie né localStorage, niente trascinamento (nel
+    // sito ospite, su mobile, il dito deve far scorrere la pagina, non la mappa)
+    const EMBED = {{ embed|yesno:"true,false" }};
+
     const map = L.map('map', {
         zoomControl: false,
+        dragging: !EMBED,
         attributionControl: true,
         zoomSnap: 0,   // zoom continuo: l'inquadratura resta esatta, con 0.25 verrebbe arrotondata
         scrollWheelZoom: false,
@@ -309,7 +315,7 @@
     // Solo lo stile chiaro (Positron): sotto le celle colorate quello scuro era quasi illeggibile.
     const LINGUA = document.documentElement.lang;
     // la scelta dello sfondo non esiste più: si toglie la vecchia preferenza salvata
-    try { localStorage.removeItem('coperni.sfondo'); } catch (e) {}
+    if (!EMBED) try { localStorage.removeItem('coperni.sfondo'); } catch (e) {}
 
     // in testa: chi ha fatto il sito e da dove vengono i dati (resta negli screenshot condivisi)
     map.attributionControl.addAttribution(

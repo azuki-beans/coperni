@@ -40,7 +40,7 @@ PARAMETRI_VISTA = ('inquinante', 'lato', 'istante')
 
 # pagine che non dipendono dal centro: il canonico è senza query string. Prima il menu portava
 # il centro anche sulla classifica e Google ne vedeva centinaia di copie ("duplicate")
-PAGINE_SENZA_CENTRO = {'classifica'}
+PAGINE_SENZA_CENTRO = {'classifica', 'incorpora'}
 
 
 def _url_canonico(request) -> str:
@@ -140,7 +140,7 @@ class SitemapPagine(SitemapBase):
         from pagine.views import PAGINE
 
         # niente grafici: sono noindex (solo JS, Google li segnalava come "Soft 404")
-        return ['places:map', 'places:classifica', *(f'pagine:{slug}' for slug in PAGINE)]
+        return ['places:map', 'places:classifica', 'places:incorpora', *(f'pagine:{slug}' for slug in PAGINE)]
 
     def location(self, item):
         if item.startswith('pagine:'):
@@ -152,7 +152,7 @@ class SitemapPagine(SitemapBase):
 
     def lastmod(self, item):
         # le pagine di documentazione non cambiano con i dati: niente data
-        return None if item.startswith('pagine:') else self._corsa
+        return None if item.startswith('pagine:') or item == 'places:incorpora' else self._corsa
 
 
 class SitemapLuoghi(SitemapBase):

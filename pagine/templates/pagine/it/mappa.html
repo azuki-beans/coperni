@@ -57,10 +57,22 @@
         nella barra del browser è sempre aggiornato;</li>
     <li><strong>Scarica immagine (JPEG)</strong>: la mappa con titolo, ora e legenda;</li>
     <li><strong>Scarica PDF</strong>: una pagina con la mappa, il grafico dell'andamento, l'indice
-        europeo della qualità dell'aria e qualche riga di spiegazione.</li>
+        europeo della qualità dell'aria e qualche riga di spiegazione;</li>
+    <li><strong>Incorpora in un sito…</strong>: apre la pagina che crea il codice per mostrare la
+        mappa di un luogo nel tuo sito (vedi sotto).</li>
 </ul>
 <p>
     Chi apre un link con un'ora precisa vede quell'ora, finché i dati sono disponibili (circa
     tre settimane); un link senza ora mostra sempre l'ora in corso.
+</p>
+
+<h3>Incorporare la mappa nel tuo sito</h3>
+<p>
+    Comuni, scuole, associazioni e testate locali possono mostrare la mappa della loro zona nelle
+    proprie pagine, gratis e senza registrazione: in
+    <a href="{% url 'places:incorpora' %}">Incorpora la mappa</a> scegli luogo, inquinante e area,
+    copia il codice (un <code>&lt;iframe&gt;</code>) e incollalo nella pagina. La mappa incorporata
+    mostra sempre l'ora in corso, non imposta cookie e mantiene i pulsanti dell'area e dell'ora;
+    <strong>Coperni ↗</strong> apre la mappa completa.
 </p>
 {% endblock %}

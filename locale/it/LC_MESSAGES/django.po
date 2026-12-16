@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: coperni\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 21:10+0100\n"
+"POT-Creation-Date: 2026-12-16 16:06+0100\n"
 "PO-Revision-Date: 2026-09-27 01:00+0200\n"
 "Last-Translator: Azuki Beans\n"
 "Language-Team: Italian\n"
@@ -177,7 +177,7 @@ msgstr ""
 "e città europee a confronto sull'indice europeo e sulle medie del giorno di "
 "ogni inquinante. Peggiore: %(peggiore)s; migliore: %(migliore)s."
 
-#: places/templates/_base_map.html:6
+#: places/templates/_base_map.html:6 places/views.py:71
 #, python-format
 msgid "Air quality forecast: %(luogo)s"
 msgstr "Previsione qualità dell'aria: %(luogo)s"
@@ -186,8 +186,8 @@ msgstr "Previsione qualità dell'aria: %(luogo)s"
 msgid "Air quality forecasts on a map"
 msgstr "Previsioni della qualità dell'aria su mappa"
 
-#: places/templates/_base_map.html:317 places/templates/_header.html:136
-#: places/templates/map_view.html:521 places/templates/map_view.html:1489
+#: places/templates/_base_map.html:323 places/templates/_header.html:136
+#: places/templates/map_view.html:530 places/templates/map_view.html:1534
 msgid "Air quality"
 msgstr "Qualità dell'aria"
 
@@ -223,11 +223,11 @@ msgstr "Cerca comune o città"
 msgid "Centre on my location"
 msgstr "Centra sulla mia posizione"
 
-#: places/templates/_header.html:153
+#: places/templates/_header.html:153 places/templates/incorpora.html:226
 msgid "Language"
 msgstr "Lingua"
 
-#: places/templates/_meta_head.html:20
+#: places/templates/_meta_head.html:25
 msgid "Map of air quality forecasts over northern Italy"
 msgstr "Mappa delle previsioni di qualità dell'aria sul Nord Italia"
 
@@ -290,7 +290,8 @@ msgstr ""
 "Media del giorno prevista su un'area larga circa %(km)s km centrata su "
 "%(luogo)s, confrontata con i valori di riferimento UE (Direttiva 2024/2881):"
 
-#: places/templates/_riepilogo.html:86 places/testi.py:55
+#: places/templates/_riepilogo.html:86 places/templates/incorpora.html:213
+#: places/testi.py:55
 msgid "Pollutant"
 msgstr "Inquinante"
 
@@ -436,7 +437,7 @@ msgstr "Comuni italiani"
 msgid "Other cities"
 msgstr "Altre città"
 
-#: places/templates/classifica.html:335
+#: places/templates/classifica.html:335 places/templates/incorpora.html:208
 msgid "Place"
 msgstr "Luogo"
 
@@ -444,7 +445,7 @@ msgstr "Luogo"
 msgid "Country"
 msgstr "Paese"
 
-#: places/templates/classifica.html:338 places/templates/map_view.html:533
+#: places/templates/classifica.html:338 places/templates/map_view.html:542
 #: places/testi.py:53
 msgid "EEA index"
 msgstr "Indice EEA"
@@ -487,7 +488,7 @@ msgstr "Andamento inquinanti"
 msgid "Loading…"
 msgstr "Caricamento…"
 
-#: places/templates/grafici.html:210 places/templates/map_view.html:530
+#: places/templates/grafici.html:210 places/templates/map_view.html:539
 #: places/testi.py:58
 msgid "European Air Quality Index (EEA)"
 msgstr "Indice europeo della qualità dell'aria (EEA)"
@@ -496,73 +497,185 @@ msgstr "Indice europeo della qualità dell'aria (EEA)"
 msgid "hour by hour: the worst pollutant sets the level"
 msgstr "ora per ora: decide l'inquinante peggiore"
 
-#: places/templates/map_view.html:518
+#: places/templates/incorpora.html:6
+msgid "Embed the air quality map in your website"
+msgstr "Incorpora la mappa della qualità dell'aria nel tuo sito"
+
+#: places/templates/incorpora.html:198
+msgid ""
+"Copy the code below and paste it into your page: the map of the place you "
+"chose, always updated with the latest forecast. It is free, needs no "
+"registration and sets no cookies. Made for municipalities, schools, "
+"associations and local news sites."
+msgstr ""
+"Copia il codice qui sotto e incollalo nella tua pagina: la mappa del luogo "
+"che hai scelto, sempre aggiornata con l'ultima previsione. È gratuita, non "
+"richiede registrazione e non imposta cookie. Pensata per comuni, scuole, "
+"associazioni e testate locali."
+
+#: places/templates/incorpora.html:210
+msgid "To change it, search a town or city at the top of the page."
+msgstr "Per cambiarlo, cerca un comune o una città in alto nella pagina."
+
+#: places/templates/incorpora.html:219 places/templates/map_view.html:907
+msgid "Area"
+msgstr "Area"
+
+#: places/templates/incorpora.html:221
+#, python-format
+msgid "%(n)s cells · ~%(km)s km"
+msgstr "%(n)s celle · ~%(km)s km"
+
+#: places/templates/incorpora.html:222
+msgid "Europe"
+msgstr "Europa"
+
+#: places/templates/incorpora.html:232
+msgid "Height (pixels)"
+msgstr "Altezza (pixel)"
+
+#: places/templates/incorpora.html:234
+#, python-format
+msgid "The width follows the page: 100%% of the space available."
+msgstr "La larghezza segue la pagina: il 100%% dello spazio disponibile."
+
+#: places/templates/incorpora.html:237
+msgid "Add a link to the full map below"
+msgstr "Aggiungi sotto un link alla mappa completa"
+
+#: places/templates/incorpora.html:240 places/templates/incorpora.html:241
+msgid "Code to copy"
+msgstr "Codice da copiare"
+
+#: places/templates/incorpora.html:243
+msgid "Copy code"
+msgstr "Copia il codice"
+
+#: places/templates/incorpora.html:249
+msgid "Preview"
+msgstr "Anteprima"
+
+#: places/templates/incorpora.html:255
+msgid "Good to know"
+msgstr "Da sapere"
+
+#: places/templates/incorpora.html:257
+msgid ""
+"These are <strong>forecasts</strong> of the European CAMS model "
+"(Copernicus), on a grid of about 10 km, not measurements from monitoring "
+"stations: for official data refer to your regional environmental agency."
+msgstr ""
+"Sono <strong>previsioni</strong> del modello europeo CAMS (Copernicus), su "
+"una griglia di circa 10 km, non misure delle centraline: per i dati "
+"ufficiali fai riferimento all'agenzia ambientale della tua regione."
+
+#: places/templates/incorpora.html:262
+msgid ""
+"The map always shows the current hour and updates by itself every day: there "
+"is nothing to maintain."
+msgstr ""
+"La mappa mostra sempre l'ora in corso e si aggiorna da sola ogni giorno: non "
+"c'è niente da mantenere."
+
+#: places/templates/incorpora.html:267
+#, python-format
+msgid ""
+"The embedded map sets no cookies, saves nothing in the visitor's browser and "
+"does not count visits: it needs no cookie banner on your site. Visitors' "
+"browsers connect to Coperni and to the services listed in the <a "
+"href=\"%(url_privacy)s\">privacy notice</a>."
+msgstr ""
+"La mappa incorporata non imposta cookie, non salva nulla nel browser dei "
+"visitatori e non conta le visite: non richiede un banner dei cookie sul tuo "
+"sito. I browser dei visitatori si collegano a Coperni e ai servizi elencati "
+"nell'<a href=\"%(url_privacy)s\">informativa privacy</a>."
+
+#: places/templates/incorpora.html:272
+msgid ""
+"Please keep the credits at the bottom of the map: the Copernicus licence "
+"requires them."
+msgstr ""
+"Lascia i crediti in fondo alla mappa: li richiede la licenza Copernicus."
+
+#: places/templates/incorpora.html:288
+msgid "Copied"
+msgstr "Copiato"
+
+#: places/templates/incorpora.html:289
+msgid "Copy failed: select the code and copy it by hand"
+msgstr "Copia non riuscita: seleziona il codice e copialo a mano"
+
+#: places/templates/map_view.html:527
 msgid "Hide panel"
 msgstr "Nascondi pannello"
 
-#: places/templates/map_view.html:518
+#: places/templates/map_view.html:527
 msgid "Show panel"
 msgstr "Mostra pannello"
 
-#: places/templates/map_view.html:525
+#: places/templates/map_view.html:534
 msgid "None"
 msgstr "Nessuno"
 
-#: places/templates/map_view.html:541
+#: places/templates/map_view.html:550
 msgid "Intensity"
 msgstr "Intensità"
 
-#: places/templates/map_view.html:550
+#: places/templates/map_view.html:559
 msgid "4 hours earlier"
 msgstr "4 ore prima"
 
-#: places/templates/map_view.html:550
+#: places/templates/map_view.html:559
 msgid "4 hours later"
 msgstr "4 ore dopo"
 
-#: places/templates/map_view.html:553 places/testi.py:56
+#: places/templates/map_view.html:562 places/testi.py:56
 msgid "Forecast for"
 msgstr "Previsione per"
 
-#: places/templates/map_view.html:557 places/testi.py:14
+#: places/templates/map_view.html:566 places/testi.py:14
 msgid "now"
 msgstr "adesso"
 
-#: places/templates/map_view.html:558
+#: places/templates/map_view.html:567
 msgid "data not up to date"
 msgstr "dati non aggiornati"
 
-#: places/templates/map_view.html:561
+#: places/templates/map_view.html:570
 msgid "when it updates"
 msgstr "quando si aggiorna"
 
-#: places/templates/map_view.html:569 places/templates/map_view.html:1071
+#: places/templates/map_view.html:578 places/templates/map_view.html:1111
 msgid "Share"
 msgstr "Condividi"
 
-#: places/templates/map_view.html:571
+#: places/templates/map_view.html:580
 msgid "Share with…"
 msgstr "Condividi con…"
 
-#: places/templates/map_view.html:575
+#: places/templates/map_view.html:584
 msgid "Email"
 msgstr "Email"
 
-#: places/templates/map_view.html:582
+#: places/templates/map_view.html:591
 msgid "Copy link"
 msgstr "Copia link"
 
-#: places/templates/map_view.html:583
+#: places/templates/map_view.html:592
 msgid "Download image (JPEG)"
 msgstr "Scarica immagine (JPEG)"
 
-#: places/templates/map_view.html:584
+#: places/templates/map_view.html:593
 msgid "Download PDF"
 msgstr "Scarica PDF"
 
-#: places/templates/map_view.html:896
-msgid "Area"
-msgstr "Area"
+#: places/templates/map_view.html:595
+msgid "Embed in a website…"
+msgstr "Incorpora in un sito…"
+
+#: places/templates/map_view.html:1078
+msgid "Open the full map on Coperni"
+msgstr "Apri la mappa completa su Coperni"
 
 #: places/testi.py:13
 #, python-brace-format
@@ -733,6 +846,15 @@ msgstr ""
 #: places/testi.py:67
 msgid "Open the live map"
 msgstr "Apri la mappa aggiornata"
+
+#: places/views.py:78
+msgid ""
+"Embed Coperni's air quality forecast map for your town in your website: "
+"free, no cookies, no registration. Copy the code and paste it in your page."
+msgstr ""
+"Incorpora nel tuo sito la mappa di Coperni con le previsioni della qualità "
+"dell'aria del tuo comune: gratis, senza cookie e senza registrazione. Copia "
+"il codice e incollalo nella tua pagina."
 
 #~ msgid "One hour earlier"
 #~ msgstr "Un'ora prima"
