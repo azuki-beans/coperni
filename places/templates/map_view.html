@@ -420,6 +420,15 @@
             height: 16px;
         }
 
+        /* mappa incorporata: al posto di Condividi, il link alla mappa completa su Coperni */
+        .apri-control a {
+            width: auto !important;
+            padding: 0 9px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
         .menu-condividi {
             position: absolute;
             z-index: 1050;
@@ -565,7 +574,7 @@
     {% comment %}pattern SVG di retino/tratteggio, referenziati dalle celle come fill="url(#…)";
     niente display:none, altrimenti i browser non li disegnano{% endcomment %}
     <svg id="trame" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
-    {% translate "Share" as condividi %}
+    {% if not embed %}{% translate "Share" as condividi %}
     <div class="menu-condividi" id="menu-condividi" role="menu" aria-label="{{ condividi }}" hidden>
         <button type="button" role="menuitem" data-azione="nativo" data-colore hidden>{% translate "Share with…" %}</button>
         <div class="reti">
@@ -581,8 +590,10 @@
         <button type="button" role="menuitem" data-azione="copia">{% translate "Copy link" %}</button>
         <button type="button" role="menuitem" data-azione="png">{% translate "Download image (JPEG)" %}</button>
         <button type="button" role="menuitem" data-azione="pdf">{% translate "Download PDF" %}</button>
+        <hr>
+        <a role="menuitem" id="link-incorpora" href="{% url 'places:incorpora' %}">{% translate "Embed in a website…" %}</a>
         <div class="stato" id="menu-stato" aria-live="polite"></div>
-    </div>
+    </div>{% endif %}
     {{ eaqi_livelli|json_script:"eaqi-livelli" }}
 {% endblock %}
 
@@ -880,7 +891,7 @@
     // un numero di LATI o "max"; null se il valore non è valido
     const latoValido = v => v === LATO_MAX ? LATO_MAX : LATI.includes(Number(v)) ? Number(v) : null;
     let lato = latoValido(PARAMETRI.get('lato'));
-    if (lato == null) {
+    if (lato == null && !EMBED) {
         try { lato = latoValido(localStorage.getItem('coperni.lato')); } catch (e) { /* storage non disponibile */ }
     }
     lato ??= LATO_DEFAULT;
@@ -921,7 +932,7 @@
     function impostaLato(nuovo) {
         if (nuovo === lato) return;
         lato = nuovo;
-        try { localStorage.setItem('coperni.lato', lato); } catch (e) {}
+        if (!EMBED) try { localStorage.setItem('coperni.lato', lato); } catch (e) {}
         evidenziaLato();
         inquadra(limitiStimati(lato), lato === LATO_MAX);
         loadPollution(pollutantSelect.value);
@@ -936,13 +947,19 @@
     // ultima risposta disegnata, per l'immagine e il PDF
     let ultimiDati = null;
 
-    // l'indirizzo segue la vista (senza aggiungere voci alla cronologia)
-    function aggiornaUrl() {
+    // query string della vista: centro, inquinante, area e ora scelta
+    function parametriVista() {
         const p = new URLSearchParams(CENTRO_QUERY);
         if (pollutantSelect.value) p.set('inquinante', pollutantSelect.value);
         p.set('lato', lato);
         if (istante != null) p.set('istante', new Date(istante).toISOString().slice(0, 16) + 'Z');
-        history.replaceState(null, '', `${location.pathname}?${p}`);
+        return p;
+    }
+
+    // l'indirizzo segue la vista (senza aggiungere voci alla cronologia); nell'embed l'indirizzo
+    // dell'iframe resta quello dello snippet
+    function aggiornaUrl() {
+        if (!EMBED) history.replaceState(null, '', `${location.pathname}?${parametriVista()}`);
     }
 
     // il layer vecchio resta visibile finché il nuovo non è pronto: spostandosi di un'ora i
@@ -1047,6 +1064,29 @@
     // la mappa apre già con il primo inquinante configurato, non vuota
     loadPollution(pollutantSelect.value);
 
+{% if embed %}
+    // ── Mappa incorporata: link alla mappa completa, con la vista di questo momento ──
+    const ControlloApri = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd() {
+            const barra = L.DomUtil.create('div', 'leaflet-bar apri-control');
+            const a = L.DomUtil.create('a', '', barra);
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = 'Coperni ↗';
+            a.title = '{% translate "Open the full map on Coperni" as apri %}{{ apri|escapejs }}';
+            const aggiorna = () => {
+                a.href = `${location.origin}{% url 'places:map' %}?${parametriVista()}`;
+            };
+            aggiorna();
+            // href aggiornato prima di aprirlo: area, inquinante e ora possono essere cambiati
+            L.DomEvent.on(a, 'mousedown touchstart focus', aggiorna);
+            L.DomEvent.disableClickPropagation(barra);
+            return barra;
+        },
+    });
+    new ControlloApri().addTo(map);
+{% else %}
     // ── Condividi ──
     // Un pulsante sotto l'area apre il menu: link ai servizi più comuni (semplici URL, nessuno
     // script dei social), copia del link, immagine JPEG e PDF. Immagine e PDF sono composti nel
@@ -1111,6 +1151,11 @@
         // i link si costruiscono all'apertura: contengono la vista di questo momento
         const dati = datiCondivisione();
         for (const a of menuCondividi.querySelectorAll('[data-rete]')) a.href = RETI[a.dataset.rete](dati);
+        // generatore del codice <iframe>, con luogo, inquinante e area di adesso (l'ora no: il
+        // widget mostra sempre l'ora corrente)
+        const vista = parametriVista();
+        vista.delete('istante');
+        document.getElementById('link-incorpora').href = `{% url 'places:incorpora' %}?${vista}`;
         menuCondividi.querySelector('[data-azione="nativo"]').hidden = !navigator.share;
         menuStato.textContent = '';
         // su desktop sotto il pulsante (sul telefono il CSS lo mette in basso)
@@ -1576,4 +1621,5 @@
 
         return doc.output('blob');
     }
+{% endif %}
 {% endblock %}

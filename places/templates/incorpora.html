@@ -1,0 +1,350 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% translate "Embed the air quality map in your website" as titolo_pagina %}
+    <title>{{ titolo_pagina }} — Coperni</title>
+    {% include "_meta_head.html" %}
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f4f5f7;
+            --surface: #ffffff;
+            --surface-hover: #eceef3;
+            --border: #d8dce4;
+            --text: #1d2130;
+            --text-dim: #5b6276;
+            --accent: #3a5ee0;
+            --radius: 10px;
+            --shadow: 0 4px 20px rgba(20, 25, 40, 0.14);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── Header (come in grafici.html) ── */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .logo-nome { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
+        .logo-nome span { color: var(--text-dim); font-weight: 400; margin-left: 6px; font-size: 14px; }
+        .nav-links { display: flex; gap: 4px; margin-left: 32px; }
+
+        .nav-links a {
+            padding: 6px 14px;
+            border-radius: var(--radius);
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active { background: var(--surface-hover); color: var(--text); }
+
+        /* ── Contenuto ── */
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 24px 48px;
+        }
+
+        h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+        h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+
+        .intro {
+            margin: 10px 0 24px;
+            max-width: 70ch;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        .griglia {
+            display: grid;
+            grid-template-columns: minmax(280px, 360px) 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .griglia { grid-template-columns: 1fr; }
+        }
+
+        .scheda {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+
+        .campo { margin-bottom: 14px; }
+
+        .campo label, .campo .etichetta {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-bottom: 5px;
+        }
+
+        .campo select, .campo input[type="number"] {
+            width: 100%;
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 8px;
+            font: inherit;
+            font-size: 14px;
+        }
+
+        .campo .luogo { font-size: 15px; font-weight: 600; }
+        .campo .aiuto { font-size: 12px; color: var(--text-dim); margin-top: 4px; line-height: 1.4; }
+        .campo.spunta label { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--text); font-weight: 400; }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            resize: vertical;
+            background: #1d2130;
+            color: #e8eaf2;
+            border: 0;
+            border-radius: 6px;
+            padding: 10px;
+            font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        .copia {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .copia button {
+            background: var(--accent);
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .copia span { font-size: 13px; color: var(--text-dim); }
+
+        .anteprima iframe {
+            display: block;
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fafaf8;
+        }
+
+        .anteprima .sotto { font-size: 13px; margin-top: 6px; }
+        .anteprima .sotto a, .note a { color: var(--accent); }
+
+        .note {
+            margin-top: 28px;
+            max-width: 80ch;
+            line-height: 1.55;
+            font-size: 14px;
+        }
+
+        .note h2 { margin-top: 18px; }
+        .note ul { padding-left: 20px; }
+        .note li { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+
+{% include "_header.html" %}
+
+<main>
+    <h1>{{ titolo_pagina }}</h1>
+    <p class="intro">
+        {% blocktranslate trimmed %}
+        Copy the code below and paste it into your page: the map of the place you chose, always
+        updated with the latest forecast. It is free, needs no registration and sets no cookies.
+        Made for municipalities, schools, associations and local news sites.
+        {% endblocktranslate %}
+    </p>
+
+    <div class="griglia">
+        <div class="scheda">
+            <div class="campo">
+                <span class="etichetta">{% translate "Place" %}</span>
+                <div class="luogo">{{ centro.etichetta }}</div>
+                <div class="aiuto">{% translate "To change it, search a town or city at the top of the page." %}</div>
+            </div>
+            <div class="campo">
+                <label for="opz-inquinante">{% translate "Pollutant" %}</label>
+                <select id="opz-inquinante">
+                    {% for p in copernicus_pollutants %}<option value="{{ p }}">{{ p|upper }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="campo">
+                <label for="opz-lato">{% translate "Area" %}</label>
+                <select id="opz-lato">
+                    {% for l, km in lati_km %}<option value="{{ l }}">{% blocktranslate with n=l km=km %}{{ n }} cells · ~{{ km }} km{% endblocktranslate %}</option>{% endfor %}
+                    <option value="max">{% translate "Europe" %}</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="opz-lingua">{% translate "Language" %}</label>
+                <select id="opz-lingua">
+                    {% for codice, l in lingue_embed.items %}<option value="{{ codice }}"{% if codice == LANGUAGE_CODE %} selected{% endif %}>{{ l.nome }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="campo">
+                <label for="opz-altezza">{% translate "Height (pixels)" %}</label>
+                <input type="number" id="opz-altezza" min="300" max="1200" step="10" value="450">
+                <div class="aiuto">{% translate "The width follows the page: 100% of the space available." %}</div>
+            </div>
+            <div class="campo spunta">
+                <label><input type="checkbox" id="opz-link" checked> {% translate "Add a link to the full map below" %}</label>
+            </div>
+
+            <h2>{% translate "Code to copy" %}</h2>
+            <textarea id="codice" readonly aria-label="{% translate "Code to copy" %}" spellcheck="false"></textarea>
+            <div class="copia">
+                <button type="button" id="copia">{% translate "Copy code" %}</button>
+                <span id="copia-stato" aria-live="polite"></span>
+            </div>
+        </div>
+
+        <div class="scheda anteprima">
+            <h2>{% translate "Preview" %}</h2>
+            <div id="anteprima"></div>
+        </div>
+    </div>
+
+    <div class="note">
+        <h2>{% translate "Good to know" %}</h2>
+        <ul>
+            <li>{% blocktranslate trimmed %}
+                These are <strong>forecasts</strong> of the European CAMS model (Copernicus), on a
+                grid of about 10 km, not measurements from monitoring stations: for official data
+                refer to your regional environmental agency.
+                {% endblocktranslate %}</li>
+            <li>{% blocktranslate trimmed %}
+                The map always shows the current hour and updates by itself every day: there is
+                nothing to maintain.
+                {% endblocktranslate %}</li>
+            {% url 'pagine:pagina' 'privacy' as url_privacy %}
+            <li>{% blocktranslate trimmed %}
+                The embedded map sets no cookies, saves nothing in the visitor's browser and does not
+                count visits: it needs no cookie banner on your site. Visitors' browsers connect to
+                Coperni and to the services listed in the <a href="{{ url_privacy }}">privacy notice</a>.
+                {% endblocktranslate %}</li>
+            <li>{% blocktranslate trimmed %}
+                Please keep the credits at the bottom of the map: the Copernicus licence requires
+                them.
+                {% endblocktranslate %}</li>
+        </ul>
+    </div>
+</main>
+
+{{ lingue_embed|json_script:"lingue-embed" }}
+<script>
+    // Generatore dello snippet: tutto nel browser, l'anteprima è lo stesso iframe che si copia
+    const LINGUE = JSON.parse(document.getElementById('lingue-embed').textContent);
+    const CENTRO_QUERY = '{{ centro.querystring|escapejs }}';
+    const opz = id => document.getElementById(`opz-${id}`);
+    const codice = document.getElementById('codice');
+    const anteprima = document.getElementById('anteprima');
+    const T_COPIATO = '{% translate "Copied" as copiato %}{{ copiato|escapejs }}';
+    const T_NON_COPIATO = '{% translate "Copy failed: select the code and copy it by hand" as non_copiato %}{{ non_copiato|escapejs }}';
+
+    // valori iniziali dalla mappa da cui si arriva (menu Condividi), se validi
+    const scegli = (select, valore) => {
+        if ([...select.options].some(o => o.value === String(valore))) select.value = valore;
+    };
+    scegli(opz('inquinante'), '{{ inquinante_iniziale|escapejs }}');
+    scegli(opz('lato'), '{{ lato_iniziale|escapejs }}');
+
+    const escHtml = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function snippet() {
+        const lingua = LINGUE[opz('lingua').value];
+        const p = new URLSearchParams(CENTRO_QUERY);
+        p.set('inquinante', opz('inquinante').value);
+        p.set('lato', opz('lato').value);
+        const altezza = Math.min(Math.max(parseInt(opz('altezza').value, 10) || 450, 300), 1200);
+        let html = `<iframe src="${escHtml(`${lingua.embed}?${p}`)}" title="${escHtml(lingua.titolo)}"\n` +
+            `        width="100%" height="${altezza}" style="border:0;max-width:100%" loading="lazy"></iframe>`;
+        if (opz('link').checked) {
+            p.delete('lato');
+            html += `\n<p><a href="${escHtml(`${lingua.mappa}?${p}`)}">${escHtml(lingua.titolo)} — Coperni</a></p>`;
+        }
+        return html;
+    }
+
+    // l'anteprima si ricarica solo quando cambia davvero l'iframe (non a ogni tasto dell'altezza)
+    let ultimo = '';
+    let attesa = null;
+    function aggiorna() {
+        const html = snippet();
+        codice.value = html;
+        clearTimeout(attesa);
+        attesa = setTimeout(() => {
+            if (html === ultimo) return;
+            ultimo = html;
+            anteprima.innerHTML = html;
+            // nell'anteprima il link sotto la mappa apre una scheda nuova
+            for (const a of anteprima.querySelectorAll('a')) a.target = '_blank';
+            const link = anteprima.querySelector('p');
+            if (link) link.className = 'sotto';
+        }, 300);
+    }
+
+    for (const id of ['inquinante', 'lato', 'lingua', 'altezza', 'link']) {
+        opz(id).addEventListener('input', aggiorna);
+    }
+    aggiorna();
+
+    document.getElementById('copia').addEventListener('click', async () => {
+        const stato = document.getElementById('copia-stato');
+        try {
+            await navigator.clipboard.writeText(codice.value);
+            stato.textContent = T_COPIATO;
+        } catch (e) {
+            codice.select();
+            stato.textContent = T_NON_COPIATO;
+        }
+    });
+</script>
+</body>
+</html>

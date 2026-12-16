@@ -56,10 +56,22 @@
         browser bar is always up to date too;</li>
     <li><strong>Download image (JPEG)</strong>: the map with title, hour and legend;</li>
     <li><strong>Download PDF</strong>: one page with the map, the trend chart, the European Air
-        Quality Index and a few lines of explanation.</li>
+        Quality Index and a few lines of explanation;</li>
+    <li><strong>Embed in a website…</strong>: opens the page that creates the code to show the map
+        of a place in your own website (see below).</li>
 </ul>
 <p>
     Whoever opens a link with a specific hour sees that hour, as long as the data is available
     (about three weeks); a link without an hour always shows the current hour.
+</p>
+
+<h3>Embedding the map in your website</h3>
+<p>
+    Municipalities, schools, associations and local news sites can show the map of their area in
+    their own pages, free and without registration: on
+    <a href="{% url 'places:incorpora' %}">Embed the map</a> choose the place, the pollutant and the
+    area, then copy the code (an <code>&lt;iframe&gt;</code>) and paste it into the page. The
+    embedded map always shows the current hour, sets no cookies and keeps the area and hour
+    buttons; <strong>Coperni ↗</strong> opens the full map.
 </p>
 {% endblock %}

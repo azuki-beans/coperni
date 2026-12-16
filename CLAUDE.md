@@ -204,6 +204,18 @@ that hour), shown as a large coloured tile in the panel and a small badge on the
     was ~60 identical words and Google left it "crawled, not indexed". The map leaves a `--striscia`
     (46px) strip at the bottom (`.con-riepilogo .schermo`): on the map, dragging pans, so on mobile
     the strip is the only way to scroll down. Never put "no data" texts there: no data, no section.
+  - **Embed** (`/places/embed/`, `embed_view`): the same `map_view.html` with `embed=True` for
+    other sites' `<iframe>`. The only view exempt from `X-Frame-Options: DENY`
+    (`@xframe_options_exempt`); `Cache-Control` 15 min. No header, ranking summary or Share menu
+    (a "Coperni ↗" control opens the full map with the current view), `<base target="_blank">`,
+    dragging off (on mobile the host page must scroll). **Stateless on purpose**: centre only from
+    the URL (`centro_da_richiesta(cookie=False)`), no `centro` cookie, no `localStorage`
+    (`EMBED` flag in the JS), no `history.replaceState`, no Cloudflare beacon, `noindex`. The privacy
+    notice promises this to host sites: keep it true.
+  - `incorpora.html` (`/places/incorpora/`, "Embed in a website…" in the Share menu): snippet
+    generator, all client-side (place from the URL/header search, pollutant, area, language,
+    height, optional link to the full map), live preview is the same iframe. In the sitemap,
+    canonical without query string.
   - `grafici.html`: Chart.js 4.5.1 from jsdelivr, `linear` X axis in epoch ms (no date adapter),
     dashed thresholds tied to the main line (`pairedIndex`). Same window as the map (side from
     `localStorage`, window aspect ratio). Below it the EEA index as coloured bars, same X range and
