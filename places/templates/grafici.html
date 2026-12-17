@@ -6,8 +6,8 @@
     {% if centro.e_luogo %}{% blocktranslate with luogo=centro.etichetta asvar titolo_pagina %}Air quality charts: {{ luogo }}{% endblocktranslate %}{% else %}{% translate "Air quality charts" as titolo_pagina %}{% endif %}
     <title>{{ titolo_pagina }} — Coperni</title>
     {% include "_meta_head.html" %}
-    {# grafici disegnati solo dal JS: per Google sono pagine vuote ("Soft 404"). Indicizzate le mappe,
-       che hanno lo stesso nome del luogo nel titolo; qui solo i link da seguire #}
+    {% comment %}grafici disegnati solo dal JS: per Google sono pagine vuote ("Soft 404"). Indicizzate le mappe,
+       che hanno lo stesso nome del luogo nel titolo; qui solo i link da seguire{% endcomment %}
     <meta name="robots" content="noindex, follow">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
     <style>
