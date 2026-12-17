@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: coperni\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 18:02+0100\n"
+"POT-Creation-Date: 2026-12-17 09:22+0100\n"
 "PO-Revision-Date: 2026-09-27 01:00+0200\n"
 "Last-Translator: Azuki Beans\n"
 "Language-Team: Italian\n"
@@ -499,20 +499,20 @@ msgstr "Grafici qualità dell'aria: %(luogo)s"
 msgid "Air quality charts"
 msgstr "Grafici qualità dell'aria"
 
-#: places/templates/grafici.html:200 places/testi.py:57
+#: places/templates/grafici.html:201 places/testi.py:57
 msgid "Pollutant trends"
 msgstr "Andamento inquinanti"
 
-#: places/templates/grafici.html:204
+#: places/templates/grafici.html:205
 msgid "Loading…"
 msgstr "Caricamento…"
 
-#: places/templates/grafici.html:210 places/templates/map_view.html:539
+#: places/templates/grafici.html:211 places/templates/map_view.html:539
 #: places/testi.py:58
 msgid "European Air Quality Index (EEA)"
 msgstr "Indice europeo della qualità dell'aria (EEA)"
 
-#: places/templates/grafici.html:211
+#: places/templates/grafici.html:212
 msgid "hour by hour: the worst pollutant sets the level"
 msgstr "ora per ora: decide l'inquinante peggiore"
 
