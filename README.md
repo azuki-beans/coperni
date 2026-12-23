@@ -182,6 +182,9 @@ Other export options:
 ```bash
 poetry run python manage.py cams_export --date 2026-09-22   # a specific day (always re-exported)
 poetry run python manage.py cams_export --netcdf file.nc    # reuse an already downloaded NetCDF
+
+# compare the published forecasts with the APPA Trento monitoring stations (manual check)
+CAMS_STORAGE=gs://<bucket>/cams poetry run python manage.py confronto_appa --csv pairs.csv
 ```
 
 With containers (Podman or Docker), `docker/Dockerfile` has two targets: `web` (gunicorn, places DB
