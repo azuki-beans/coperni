@@ -34,6 +34,11 @@ poetry run python manage.py cams_export                     # today's run (UTC) 
 poetry run python manage.py cams_export --date 2026-09-22   # a given day (always re-exported, idempotent)
 poetry run python manage.py cams_export --netcdf file.nc    # reuse an already downloaded NetCDF
 
+CAMS_STORAGE=gs://<bucket>/cams poetry run python manage.py confronto_appa [--dal D --al D --csv F]
+    # manual check vs APPA Trento stations (`copernicus/confronto.py`; default: all runs in the index).
+    # Station coordinates are not published by APPA: `esatta=False` = approximate. APPA hours 1..24
+    # assumed CET, end of interval (`--sfasamento -1`)
+
 poetry run python manage.py luoghi_build --shapefile data/Com01012025/Com01012025_WGS84.shp
     # regenerates luoghi/dati/*.csv (versioned) from ISTAT + GeoNames; rarely (municipalities: yearly)
 ```
